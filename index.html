@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -8,18 +9,153 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- TODO 1: cabeçalho (header) com o nome do site e o menu (nav) -->
 
-  <!-- Todo o conteúdo principal fica dentro de <main> -->
+  <!-- TODO 1: Cabeçalho -->
+  <header>
+    <h1>Adote um Amigo</h1>
 
-    <!-- TODO 2: chamada principal (section com class="destaque") -->
+    <nav>
+      <ul>
+        <li><a href="#caes">Nossos cães</a></li>
+        <li><a href="#adocao">Quero adotar</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <!-- TODO 3: seção dos cães, com filtro, mensagem de status e lista -->
+  <main>
 
-    <!-- TODO 4: <template> do cartão de um cão -->
+    <!-- TODO 2: Chamada principal -->
+    <section class="destaque">
+      <h2>Encontre seu melhor amigo!</h2>
+      <p>Existem muitos cães esperando por um lar cheio de carinho. Conheça nossos amigos e encontre seu novo companheiro.</p>
+      <a href="#caes">Conhecer os cães</a>
+    </section>
 
-    <!-- TODO 5: seção com o formulário de adoção -->
+    <!-- TODO 3: Seção dos cães -->
+    <section id="caes">
+      <h2>Nossos cães disponíveis</h2>
 
-  <!-- TODO 6: rodapé (footer) -->
+      <div class="filtro">
+        <label for="filtro-raca">Filtrar por raça:</label>
+        <select id="filtro-raca">
+          <option value="">Todas as raças</option>
+        </select>
+
+        <button id="botao-buscar" type="button">Buscar cães</button>
+      </div>
+
+      <p id="status" class="mensagem">Carregando cães...</p>
+
+      <div id="lista-caes" class="grade"></div>
+    </section>
+
+    <!-- TODO 4: Modelo do cartão -->
+    <template id="modelo-cartao">
+      <article class="cartao">
+        <img class="cartao-foto" src="" alt="">
+
+        <h3 class="cartao-nome"></h3>
+        <p class="cartao-raca"></p>
+        <p class="cartao-idade"></p>
+        <p class="cartao-porte"></p>
+
+        <button class="botao-adotar" type="button">
+          Quero adotar
+        </button>
+      </article>
+    </template>
+
+    <!-- TODO 5: Formulário de adoção -->
+    <section id="adocao">
+      <h2>Solicitar adoção</h2>
+      <p>Preencha seus dados para demonstrar interesse na adoção.</p>
+
+      <form id="formulario">
+
+        <div>
+          <label for="cao-escolhido">Cão escolhido:</label>
+          <input
+            type="text"
+            id="cao-escolhido"
+            name="cao-escolhido"
+            readonly
+            required
+          >
+        </div>
+
+        <div>
+          <label for="nome-adotante">Seu nome:</label>
+          <input
+            type="text"
+            id="nome-adotante"
+            name="nome-adotante"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="email">E-mail:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="telefone">Telefone:</label>
+          <input
+            type="tel"
+            id="telefone"
+            name="telefone"
+            pattern="[0-9]{10,11}"
+            placeholder="31999999999"
+            required
+          >
+        </div>
+
+        <fieldset>
+          <legend>Onde você mora?</legend>
+
+          <label>
+            <input type="radio" name="moradia" value="Casa" required>
+            Casa
+          </label>
+
+          <label>
+            <input type="radio" name="moradia" value="Apartamento">
+            Apartamento
+          </label>
+        </fieldset>
+
+        <div>
+          <label for="motivo">Por que deseja adotar?</label>
+          <textarea
+            id="motivo"
+            name="motivo"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <label class="linha">
+          <input type="checkbox" name="compromisso" required>
+          Comprometo-me a cuidar bem do animal.
+        </label>
+
+        <button type="submit">Enviar pedido de adoção</button>
+
+        <p id="confirmacao" class="mensagem"></p>
+
+      </form>
+    </section>
+
+  </main>
+
+  <!-- TODO 6: Rodapé -->
+  <footer>
+    <p>Adote um Amigo — Projeto fictício desenvolvido para fins educacionais.</p>
+  </footer>
+
 </body>
 </html>
